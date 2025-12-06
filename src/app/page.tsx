@@ -1,64 +1,141 @@
-import Image from "next/image";
+import {
+  FaGlobe,
+  FaBagShopping,
+  FaXTwitter,
+  FaInstagram,
+  FaTiktok,
+  FaYoutube,
+  FaApple,
+  FaSpotify,
+} from "react-icons/fa6";
+
+const links = [
+  {
+    name: "Official Website",
+    url: "https://chefs.jp/",
+    icon: FaGlobe,
+    description: "公式サイト",
+  },
+  {
+    name: "Goods Shop",
+    url: "https://chefsband.base.shop/",
+    icon: FaBagShopping,
+    description: "グッズストア",
+  },
+];
+
+const musicLinks = [
+  {
+    name: "Apple Music",
+    url: "https://music.apple.com/jp/artist/chefs/1592627921",
+    icon: FaApple,
+  },
+  {
+    name: "Spotify",
+    url: "https://open.spotify.com/intl-ja/artist/7I6vgeUew4Ew1pxztnFhMa",
+    icon: FaSpotify,
+  },
+  {
+    name: "YouTube",
+    url: "https://www.youtube.com/channel/UC78f6ZpTcNM_0mLF-3BQSfg",
+    icon: FaYoutube,
+  },
+];
+
+const socialLinks = [
+  {
+    name: "X (Twitter)",
+    url: "https://x.com/chefs_band",
+    icon: FaXTwitter,
+  },
+  {
+    name: "Instagram",
+    url: "https://www.instagram.com/chefs_band/",
+    icon: FaInstagram,
+  },
+  {
+    name: "TikTok",
+    url: "https://www.tiktok.com/@chefs_band",
+    icon: FaTiktok,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 sm:py-16">
+      <main className="w-full max-w-md flex flex-col items-center gap-8">
+        {/* Logo / Band Name */}
+        <div className="text-center mb-4">
+          <h1 className="text-5xl sm:text-6xl font-bold tracking-wider mb-2">
+            CHEFS
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-zinc-400 text-sm tracking-widest uppercase">
+            Official Links
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Main Links */}
+        <div className="w-full flex flex-col gap-3">
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-button"
+            >
+              <link.icon />
+              <span>{link.name}</span>
+            </a>
+          ))}
         </div>
+
+        {/* Music Section */}
+        <div className="w-full">
+          <h2 className="text-center text-zinc-500 text-xs tracking-widest uppercase mb-4">
+            Music
+          </h2>
+          <div className="flex flex-col gap-3">
+            {musicLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-button"
+              >
+                <link.icon />
+                <span>{link.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Social Links */}
+        <div className="w-full">
+          <h2 className="text-center text-zinc-500 text-xs tracking-widest uppercase mb-4">
+            Social
+          </h2>
+          <div className="flex justify-center gap-4">
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon"
+                title={link.name}
+              >
+                <link.icon />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-8 text-center text-zinc-600 text-xs">
+          <p>&copy; {new Date().getFullYear()} CHEFS. All rights reserved.</p>
+        </footer>
       </main>
     </div>
   );
