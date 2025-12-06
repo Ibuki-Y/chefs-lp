@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Nunito, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "CHEFS | Official",
-  description: "CHEFS公式サイト - 音楽、グッズ、SNSリンク",
-  keywords: ["CHEFS", "バンド", "音楽", "Japanese Band"],
+  title: "chef's | Official",
+  description: "chef's公式サイト - 音楽、グッズ、SNSリンク",
+  keywords: ["chef's", "バンド", "音楽", "Japanese Band"],
   openGraph: {
-    title: "CHEFS | Official",
-    description: "CHEFS公式サイト",
+    title: "chef's | Official",
+    description: "chef's公式サイト",
     type: "website",
   },
 };
@@ -30,9 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${nunito.variable} ${inter.variable} antialiased`}>
         {children}
       </body>
     </html>

@@ -14,13 +14,11 @@ const links = [
     name: "Official Website",
     url: "https://chefs.jp/",
     icon: FaGlobe,
-    description: "公式サイト",
   },
   {
     name: "Goods Shop",
     url: "https://chefsband.base.shop/",
     icon: FaBagShopping,
-    description: "グッズストア",
   },
 ];
 
@@ -62,40 +60,66 @@ const socialLinks = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 sm:py-16">
-      <main className="w-full max-w-md flex flex-col items-center gap-8">
-        {/* Logo / Band Name */}
-        <div className="text-center mb-4">
-          <h1 className="text-5xl sm:text-6xl font-bold tracking-wider mb-2">
-            CHEFS
-          </h1>
-          <p className="text-zinc-400 text-sm tracking-widest uppercase">
-            Official Links
-          </p>
-        </div>
+    <div className="min-h-screen">
+      {/* Header with decorative elements */}
+      <header className="pt-12 pb-6 text-center relative">
+        <h1
+          className="text-6xl sm:text-7xl font-bold mb-2"
+          style={{
+            fontFamily: 'var(--font-nunito), sans-serif',
+            background: 'linear-gradient(135deg, #8B1538 0%, #C41E3A 30%, #E8456B 50%, #C41E3A 70%, #8B1538 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+          }}
+        >
+          chef&apos;s
+        </h1>
+        <p className="text-zinc-500 text-sm tracking-widest uppercase">
+          ✦ Official Links ✦
+        </p>
+      </header>
 
-        {/* Main Links */}
-        <div className="w-full flex flex-col gap-3">
-          {links.map((link) => (
-            <a
-              key={link.name}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-button"
-            >
-              <link.icon />
-              <span>{link.name}</span>
-            </a>
-          ))}
+      {/* Hero Image */}
+      <div className="w-full max-w-xl mx-auto px-6">
+        <div className="overflow-hidden rounded-2xl shadow-xl border-2 border-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/chiffon.jpeg"
+            alt="chef's"
+            className="w-full h-auto object-cover"
+          />
         </div>
+      </div>
 
-        {/* Music Section */}
-        <div className="w-full">
-          <h2 className="text-center text-zinc-500 text-xs tracking-widest uppercase mb-4">
-            Music
-          </h2>
-          <div className="flex flex-col gap-3">
+      {/* Links Section */}
+      <main className="px-4 py-12">
+        <div className="mx-auto max-w-md flex flex-col items-center gap-4">
+          {/* Main Links */}
+          <div className="w-full flex flex-col items-center gap-3">
+            {links.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-button"
+              >
+                <link.icon />
+                <span>{link.name}</span>
+              </a>
+            ))}
+          </div>
+
+          {/* Divider */}
+          <div className="flex items-center gap-3 my-4 w-full max-w-xs">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-300 to-transparent" />
+            <span className="text-zinc-400 text-xs tracking-widest">MUSIC</span>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-300 to-transparent" />
+          </div>
+
+          {/* Music Links */}
+          <div className="w-full flex flex-col items-center gap-3">
             {musicLinks.map((link) => (
               <a
                 key={link.name}
@@ -109,13 +133,15 @@ export default function Home() {
               </a>
             ))}
           </div>
-        </div>
 
-        {/* Social Links */}
-        <div className="w-full">
-          <h2 className="text-center text-zinc-500 text-xs tracking-widest uppercase mb-4">
-            Social
-          </h2>
+          {/* Divider */}
+          <div className="flex items-center gap-3 my-4 w-full max-w-xs">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-300 to-transparent" />
+            <span className="text-zinc-400 text-xs tracking-widest">SOCIAL</span>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-300 to-transparent" />
+          </div>
+
+          {/* Social Links */}
           <div className="flex justify-center gap-4">
             {socialLinks.map((link) => (
               <a
@@ -130,12 +156,12 @@ export default function Home() {
               </a>
             ))}
           </div>
-        </div>
 
-        {/* Footer */}
-        <footer className="mt-8 text-center text-zinc-600 text-xs">
-          <p>&copy; {new Date().getFullYear()} CHEFS. All rights reserved.</p>
-        </footer>
+          {/* Footer */}
+          <footer className="mt-12 text-center text-zinc-400 text-xs">
+            <p>&copy; {new Date().getFullYear()} chef&apos;s</p>
+          </footer>
+        </div>
       </main>
     </div>
   );
